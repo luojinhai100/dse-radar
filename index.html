@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSE 一键选科匹配器 | JUPAS Score Radar</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <div class="brand">
+        <span class="brand-mark">JR</span>
+        <span>JUPAS Score Radar</span>
+      </div>
+      <div class="nav-actions">
+        <div class="language-toggle" aria-label="Language switcher">
+          <button id="lang-en" type="button">EN</button>
+          <button id="lang-zh" type="button">繁中</button>
+        </div>
+        <a class="nav-link" href="#sources" data-i18n="navSources">數據說明</a>
+      </div>
+    </nav>
+
+    <div class="hero-inner">
+      <section class="hero-copy">
+        <p class="eyebrow" data-i18n="heroEyebrow">DSE 一鍵選科匹配器</p>
+        <h1 data-i18n="heroTitle">輸入一次 DSE 預測成績，橫掃五大港校專業機會。</h1>
+        <p class="lede" data-i18n="heroSubtitle">自動計算 HKU、CUHK、HKUST、CityU、PolyU 示例專業分數，按 2025 參考分數判斷穩妥、可衝、保底、不建議，並生成 JUPAS 排位建議。</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#matcher" data-i18n="startInput">開始輸入成績</a>
+          <a class="secondary-btn" href="#results" data-i18n="viewResults">查看匹配結果</a>
+        </div>
+      </section>
+
+      <section class="hero-recommendations" aria-label="三方案推荐">
+        <div class="recommend-card recommend-reach">
+          <span class="recommend-kicker">可冲 Reach</span>
+          <strong id="hero-reach-title">等待计算</strong>
+          <small id="hero-reach-meta">输入成绩后生成</small>
+          <div class="recommend-actions">
+            <button id="hero-reach-detail" class="mini-action" type="button">查看计算</button>
+            <a id="hero-reach-course" class="mini-link" href="#sources">详细介绍</a>
+          </div>
+        </div>
+
+        <div class="recommend-card recommend-safe">
+          <span class="recommend-kicker">稳妥 Safe</span>
+          <strong id="hero-safe-title">等待计算</strong>
+          <small id="hero-safe-meta">输入成绩后生成</small>
+          <div class="recommend-actions">
+            <button id="hero-safe-detail" class="mini-action" type="button">查看计算</button>
+            <a id="hero-safe-course" class="mini-link" href="#sources">详细介绍</a>
+          </div>
+        </div>
+
+        <div class="recommend-card recommend-backup">
+          <span class="recommend-kicker">保底 Backup</span>
+          <strong id="hero-backup-title">等待计算</strong>
+          <small id="hero-backup-meta">输入成绩后生成</small>
+          <div class="recommend-actions">
+            <button id="hero-backup-detail" class="mini-action" type="button">查看计算</button>
+            <a id="hero-backup-course" class="mini-link" href="#sources">详细介绍</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main>
+    <section class="section value-section">
+      <div class="value-card value-main">
+        <p class="eyebrow">Why It Matters</p>
+        <h2 data-i18n="valueTitle">一次輸入成績，統一比較五大港校專業。</h2>
+        <p data-i18n="valueBody">這個工具把分散在 JUPAS、HKU、CUHK、HKUST、CityUHK、PolyU 頁面裡的入學分數、專業公式、學科要求和課程連結放到同一個決策台裡，幫助學生快速判斷哪些專業值得放前面，哪些只是可衝，哪些因為科目組合不合適要謹慎。</p>
+      </div>
+
+      <div class="value-card">
+        <span class="step-mark">01</span>
+        <h3 data-i18n="step1Title">輸入預測成績</h3>
+        <p data-i18n="step1Body">填寫 Chinese、English、Maths、CSD、M1/M2 和 electives；也可以用一句話輸入，例如「中4 英5 數5* M2 5 物理5 化學4 Econ 5*」。</p>
+      </div>
+
+      <div class="value-card">
+        <span class="step-mark">02</span>
+        <h3 data-i18n="step2Title">查看匹配結果</h3>
+        <p data-i18n="step2Body">重點看可衝 / 穩妥 / 保底 / 不建議、排位建議、學科匹配，以及每個專業的「查看詳細計算」。</p>
+      </div>
+
+      <div class="value-card">
+        <span class="step-mark">03</span>
+        <h3 data-i18n="step3Title">核對官方資料</h3>
+        <p data-i18n="step3Body">結果只作排位參考。正式填 JUPAS 前，要點開課程連結和官方來源，核對最新分數、權重、指定科目、interview 和課程結構。</p>
+      </div>
+    </section>
+
+    <section id="matcher" class="section matcher-grid">
+      <form id="grade-form" class="input-panel">
+        <div class="section-heading">
+          <p class="eyebrow">Student Profile</p>
+          <h2 data-i18n="profileTitle">預測成績輸入</h2>
+        </div>
+
+        <div class="quick-entry">
+          <label for="quick-input" data-i18n="quickInput">一句話輸入</label>
+          <div class="quick-line">
+            <input id="quick-input" type="text" data-i18n-placeholder="quickPlaceholder" placeholder="例：中4 英5 數5* M2 5 物理5 化學4 Econ 5*">
+            <button class="secondary-btn compact" id="parse-btn" type="button" data-i18n="parse">識別</button>
+          </div>
+        </div>
+
+        <div class="form-block">
+          <h3 data-i18n="coreSubjects">核心科目</h3>
+          <div class="field-grid core-grid">
+            <label>Chinese<select id="chinese" data-subject="Chinese"></select></label>
+            <label>English<select id="english" data-subject="English"></select></label>
+            <label>Maths Compulsory<select id="maths" data-subject="Maths"></select></label>
+            <label>CSD<select id="csd" data-subject="CSD"></select></label>
+          </div>
+        </div>
+
+        <div class="form-block">
+          <h3 data-i18n="extendedMath">延伸數學</h3>
+          <div class="field-grid module-grid">
+            <label>Module<select id="math-module"></select></label>
+            <label>Grade<select id="math-module-grade"></select></label>
+          </div>
+        </div>
+
+        <div class="form-block">
+          <h3>Electives</h3>
+          <div id="electives" class="elective-list"></div>
+        </div>
+
+        <div class="form-actions">
+          <button class="primary-btn" type="submit" data-i18n="paidRecalculate">支付 99 元並重新計算</button>
+          <button class="secondary-btn" id="sample-btn" type="button" data-i18n="loadSample">載入示例成績</button>
+          <button class="secondary-btn" id="save-profile-btn" type="button" data-i18n="saveProfile">保存成績</button>
+        </div>
+
+        <section class="ad-feed" aria-label="香港八大院校招生资讯">
+          <div class="ad-feed-header">
+            <div>
+              <p class="eyebrow">Admissions Feed</p>
+              <h3 data-i18n="adTitle">香港八大招生雷達</h3>
+            </div>
+            <span>Poster Ads</span>
+          </div>
+          <div class="ad-poster">
+            <div class="poster-track">
+              <a class="poster-slide poster-hku" href="https://engg.hku.hk/Academics/Undergraduate/Programmes" target="_blank" rel="noopener noreferrer">
+                <span class="poster-badge">HKU</span>
+                <span class="poster-eyebrow">Elite Engineering Track</span>
+                <span class="poster-copy"><strong>Build the Next City</strong><small>Engineering / AI Systems / Sustainable Infrastructure</small></span>
+                <span class="poster-stat">Maths + Physics Advantage</span>
+                <span class="poster-cta">Explore Programmes</span>
+              </a>
+              <a class="poster-slide poster-cuhk" href="https://www.cse.cuhk.edu.hk/admissions/undergraduate/" target="_blank" rel="noopener noreferrer">
+                <span class="poster-badge">CUHK</span>
+                <span class="poster-eyebrow">Computer Science Gateway</span>
+                <span class="poster-copy"><strong>Code Intelligence</strong><small>Algorithms / Software / Artificial Intelligence</small></span>
+                <span class="poster-stat">Best for Maths + ICT</span>
+                <span class="poster-cta">View CS Pathway</span>
+              </a>
+              <a class="poster-slide poster-hkust" href="https://seng.hkust.edu.hk/academics/undergraduate" target="_blank" rel="noopener noreferrer">
+                <span class="poster-badge">HKUST</span>
+                <span class="poster-eyebrow">Innovation School</span>
+                <span class="poster-copy"><strong>Launch Future Tech</strong><small>Robotics / Systems / Engineering Design</small></span>
+                <span class="poster-stat">STEM-heavy Applicants</span>
+                <span class="poster-cta">Compare Schools</span>
+              </a>
+              <a class="poster-slide poster-cityu" href="https://www.ds.cityu.edu.hk/programmes/undergraduate-programmes" target="_blank" rel="noopener noreferrer">
+                <span class="poster-badge">CityUHK</span>
+                <span class="poster-eyebrow">Data Career Signal</span>
+                <span class="poster-copy"><strong>Turn Scores Into Data</strong><small>Data Science / Machine Learning / Analytics</small></span>
+                <span class="poster-stat">Maths + Econ Friendly</span>
+                <span class="poster-cta">Open Data Science</span>
+              </a>
+              <a class="poster-slide poster-polyu" href="https://www.polyu.edu.hk/rs/study/undergraduate-programmes/" target="_blank" rel="noopener noreferrer">
+                <span class="poster-badge">PolyU</span>
+                <span class="poster-eyebrow">Healthcare Profession</span>
+                <span class="poster-copy"><strong>Practice That Heals</strong><small>Physiotherapy / Clinical Training / Rehabilitation</small></span>
+                <span class="poster-stat">Bio + Chem Signal</span>
+                <span class="poster-cta">View Healthcare</span>
+              </a>
+              <a class="poster-slide poster-hkbu" href="https://www.comm.hkbu.edu.hk/admission/en/admissions20230914.html" target="_blank" rel="noopener noreferrer">
+                <span class="poster-badge">HKBU</span>
+                <span class="poster-eyebrow">Media & Storytelling</span>
+                <span class="poster-copy"><strong>Own the Narrative</strong><small>Journalism / Digital Media / PR & Advertising</small></span>
+                <span class="poster-stat">English + Creative Portfolio</span>
+                <span class="poster-cta">Enter Communication</span>
+              </a>
+              <a class="poster-slide poster-lingu" href="https://www.ln.edu.hk/admissions/ug/jupas" target="_blank" rel="noopener noreferrer">
+                <span class="poster-badge">LingU</span>
+                <span class="poster-eyebrow">Liberal Arts Advantage</span>
+                <span class="poster-copy"><strong>Think Across Fields</strong><small>Social Science / Humanities / Business Analytics</small></span>
+                <span class="poster-stat">Language + Social Insight</span>
+                <span class="poster-cta">Discover Pathways</span>
+              </a>
+              <a class="poster-slide poster-eduhk" href="https://www.apply.eduhk.hk/ug/jupas" target="_blank" rel="noopener noreferrer">
+                <span class="poster-badge">EdUHK</span>
+                <span class="poster-eyebrow">Education Mission</span>
+                <span class="poster-copy"><strong>Shape How Hong Kong Learns</strong><small>Education / Psychology / Language Learning</small></span>
+                <span class="poster-stat">Language + People Skills</span>
+                <span class="poster-cta">View Education</span>
+              </a>
+              <a class="poster-slide poster-hkmu" href="https://admissions.hkmu.edu.hk/ug/" target="_blank" rel="noopener noreferrer">
+                <span class="poster-badge">HKMU</span>
+                <span class="poster-eyebrow">Applied Degree Route</span>
+                <span class="poster-copy"><strong>Professional Futures</strong><small>Nursing / Applied Science / Technology Programmes</small></span>
+                <span class="poster-stat">JUPAS + SSSDP Options</span>
+                <span class="poster-cta">Search UG Courses</span>
+              </a>
+              <a class="poster-slide poster-hsuhk" href="https://sbus.hsu.edu.hk/admissions/undergraduate-admissions/" target="_blank" rel="noopener noreferrer">
+                <span class="poster-badge">HSUHK</span>
+                <span class="poster-eyebrow">Business School Focus</span>
+                <span class="poster-copy"><strong>Career-ready Business</strong><small>Business / Communication / Decision Sciences</small></span>
+                <span class="poster-stat">Econ + BAFS Match</span>
+                <span class="poster-cta">Open Business</span>
+              </a>
+              <a class="poster-slide poster-hksyu" href="https://uao.hksyu.edu" target="_blank" rel="noopener noreferrer">
+                <span class="poster-badge">HKSYU</span>
+                <span class="poster-eyebrow">Private University Route</span>
+                <span class="poster-copy"><strong>Psychology & Society</strong><small>Psychology / Business / Social Science</small></span>
+                <span class="poster-stat">Human Science Direction</span>
+                <span class="poster-cta">View Admissions</span>
+              </a>
+              <a class="poster-slide poster-chuhai" href="https://www.chuhai.edu.hk/en/Undergraduate" target="_blank" rel="noopener noreferrer">
+                <span class="poster-badge">CHC</span>
+                <span class="poster-eyebrow">Specialist College Route</span>
+                <span class="poster-copy"><strong>Design Your Degree</strong><small>Architecture / Computer Science / Business</small></span>
+                <span class="poster-stat">Portfolio + STEM Options</span>
+                <span class="poster-cta">Browse Programmes</span>
+              </a>
+            </div>
+          </div>
+          <div class="ad-window image-style compact-links">
+            <div class="ad-track ad-logo-track">
+              <a href="https://admissions.hku.hk/apply/jupas" target="_blank" rel="noopener noreferrer">
+                <strong>HKU 香港大学</strong>
+              </a>
+              <a href="https://admission.cuhk.edu.hk/application/jupas/" target="_blank" rel="noopener noreferrer">
+                <strong>CUHK 香港中文大学</strong>
+              </a>
+              <a href="https://join.hkust.edu.hk/admissions/jupas" target="_blank" rel="noopener noreferrer">
+                <strong>HKUST 香港科技大学</strong>
+              </a>
+              <a href="https://www.cityu.edu.hk/admo/admissions/jupas-admission" target="_blank" rel="noopener noreferrer">
+                <strong>CityUHK 香港城市大学</strong>
+              </a>
+              <a href="https://www.polyu.edu.hk/study/ug/admissions/jupas/" target="_blank" rel="noopener noreferrer">
+                <strong>PolyU 香港理工大学</strong>
+              </a>
+              <a href="https://admissions.hkbu.edu.hk/ug/jupas" target="_blank" rel="noopener noreferrer">
+                <strong>HKBU 香港浸会大学</strong>
+              </a>
+              <a href="https://www.ln.edu.hk/admissions/ug/jupas" target="_blank" rel="noopener noreferrer">
+                <strong>LingU 岭南大学</strong>
+              </a>
+              <a href="https://www.apply.eduhk.hk/ug/jupas" target="_blank" rel="noopener noreferrer">
+                <strong>EdUHK 香港教育大学</strong>
+              </a>
+              <a href="https://admissions.hku.hk/apply/jupas" target="_blank" rel="noopener noreferrer">
+                <strong>HKU 香港大学</strong>
+              </a>
+              <a href="https://admission.cuhk.edu.hk/application/jupas/" target="_blank" rel="noopener noreferrer">
+                <strong>CUHK 香港中文大学</strong>
+              </a>
+              <a href="https://join.hkust.edu.hk/admissions/jupas" target="_blank" rel="noopener noreferrer">
+                <strong>HKUST 香港科技大学</strong>
+              </a>
+            </div>
+          </div>
+          <p class="ad-note" data-i18n="adNote">非官方廣告位；用於快速跳轉院校官方招生資料。</p>
+        </section>
+      </form>
+
+      <aside class="insight-panel">
+        <div class="section-heading">
+          <p class="eyebrow">Radar</p>
+          <h2 data-i18n="radarTitle">機會總覽</h2>
+        </div>
+        <div id="summary-cards" class="summary-cards"></div>
+        <div class="advice-box">
+          <h3 data-i18n="directionRadar">專業方向雷達</h3>
+          <div id="profile-radar" class="radar-list"></div>
+        </div>
+        <div class="advice-box">
+          <h3 data-i18n="subjectRecommendations">按學科推薦</h3>
+          <div id="subject-recommendations" class="advice-list"></div>
+        </div>
+        <div class="advice-box">
+          <h3 data-i18n="bandAdvice">JUPAS 排位建議</h3>
+          <div id="band-advice" class="advice-list"></div>
+        </div>
+
+        <div class="advice-box">
+          <h3 data-i18n="sensitivity">一分改變命運模擬</h3>
+          <div id="sensitivity-list" class="advice-list"></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="results" class="section results-section">
+      <div class="section-heading result-heading">
+        <div>
+          <p class="eyebrow">Results</p>
+          <h2 data-i18n="resultsTitle">專業匹配結果</h2>
+        </div>
+        <p class="fine-print" data-i18n="demoNote">本 demo 使用示例專業數據，實際上線前應逐條核對官方 PDF、院校網頁和 scoring formula。</p>
+      </div>
+
+      <div class="toolbar">
+        <label><span data-i18n="university">大學</span><select id="university-filter"></select></label>
+        <label><span data-i18n="faculty">學院</span><select id="faculty-filter"></select></label>
+        <label><span data-i18n="status">狀態</span><select id="status-filter"></select></label>
+        <label><span data-i18n="sort">排序</span><select id="sort-select"></select></label>
+        <button class="secondary-btn export-btn" id="export-csv-btn" type="button" data-i18n="exportCsv">導出 CSV</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="tableUniversity">大學</th>
+              <th data-i18n="tableProgramme">專業</th>
+              <th data-i18n="tableScore">我的分數</th>
+              <th>LQ</th>
+              <th>Median</th>
+              <th>UQ</th>
+              <th data-i18n="tableGap">差距</th>
+              <th data-i18n="tableRanking">專業排行</th>
+              <th data-i18n="tableBand">排位建議</th>
+              <th data-i18n="tableFit">學科匹配</th>
+              <th data-i18n="tableWeights">權重摘要</th>
+              <th data-i18n="tableCourse">課程</th>
+            </tr>
+          </thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sources" class="section source-section">
+      <div>
+        <p class="eyebrow">Reference Only</p>
+        <h2 data-i18n="sourcesTitle">數據與免責聲明</h2>
+      </div>
+      <p data-i18n="disclaimer1">本系統只作 JUPAS 排位參考，不構成錄取保證。實際結果會受 Band choice、interview、subject requirements、competition、special consideration 等因素影響。</p>
+      <p data-i18n="disclaimer2">第一版建議以人工維護結構化資料庫為準：每個 programme 都應保存最低入學要求、計分公式、2025 lower quartile、median、upper quartile 和官方來源連結。</p>
+
+      <div class="source-links">
+        <a href="https://www.jupas.edu.hk/en/page/detail/3667/" target="_blank" rel="noopener noreferrer">
+          <strong>JUPAS</strong>
+          <span>Admissions Scores of the 9 JUPAS Participating-institutions</span>
+        </a>
+        <a href="https://www.jupas.edu.hk/f/page/3667/af_2025_JUPAS.pdf" target="_blank" rel="noopener noreferrer">
+          <strong>JUPAS PDF</strong>
+          <span>2025 JUPAS Admissions Scores PDF</span>
+        </a>
+        <a href="https://admissions.hku.hk/apply/jupas/score-calculator" target="_blank" rel="noopener noreferrer">
+          <strong>HKU</strong>
+          <span>JUPAS Score Calculator and programme scoring formula</span>
+        </a>
+        <a href="https://admission.cuhk.edu.hk/application/jupas/programme-specific-requirements/" target="_blank" rel="noopener noreferrer">
+          <strong>CUHK</strong>
+          <span>Programme-specific Requirements and Score Calculator</span>
+        </a>
+        <a href="https://admission.cuhk.edu.hk/wp-content/uploads/2025/05/Admission-Grades-2025.pdf" target="_blank" rel="noopener noreferrer">
+          <strong>CUHK PDF</strong>
+          <span>Admission Grades of JUPAS Applicants, 2025 Entry</span>
+        </a>
+        <a href="https://join.hkust.edu.hk/admissions/jupas" target="_blank" rel="noopener noreferrer">
+          <strong>HKUST</strong>
+          <span>JUPAS admissions, requirements, statistics and score calculator</span>
+        </a>
+        <a href="https://join.hkust.edu.hk/jupas-score/" target="_blank" rel="noopener noreferrer">
+          <strong>HKUST</strong>
+          <span>JUPAS score calculator</span>
+        </a>
+        <a href="https://www.cityu.edu.hk/admo/admissions/jupas-admission" target="_blank" rel="noopener noreferrer">
+          <strong>CityUHK</strong>
+          <span>JUPAS admission, score reference and score calculator</span>
+        </a>
+        <a href="https://www.cityu.edu.hk/admo/sites/default/files/2026-01/2026_JUPAS_AdmissionScoreFormulaAndScores.pdf" target="_blank" rel="noopener noreferrer">
+          <strong>CityUHK PDF</strong>
+          <span>Admission Score Formula and Admissions Scores for 2026 JUPAS</span>
+        </a>
+        <a href="https://www.polyu.edu.hk/study/ug/admissions/jupas/jupas-admission-selection" target="_blank" rel="noopener noreferrer">
+          <strong>PolyU</strong>
+          <span>JUPAS admission selection and score calculation mechanisms</span>
+        </a>
+        <a href="https://www.polyu.edu.hk/study/ug/admissions/jupas/jupas-frequently-asked-questions-admission-score-calculation" target="_blank" rel="noopener noreferrer">
+          <strong>PolyU FAQ</strong>
+          <span>Admission score calculation FAQ</span>
+        </a>
+      </div>
+
+      <div class="checklist">
+        <strong>正式上线前检查：</strong>
+        <span>JUPAS 2025 admissions scores</span>
+        <span>各大学 programme-specific requirements</span>
+        <span>各专业 scoring formula</span>
+        <span>特殊科目、bonus point、interview 条件</span>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="programme-modal">
+    <div class="modal-header">
+      <div>
+        <p id="modal-code" class="eyebrow"></p>
+        <h2 id="modal-title"></h2>
+      </div>
+      <button id="close-modal" class="icon-btn" type="button" aria-label="Close">×</button>
+    </div>
+    <div id="modal-content" class="modal-content"></div>
+  </dialog>
+
+  <dialog id="payment-modal">
+    <div class="modal-header">
+      <div>
+        <p class="eyebrow">Payment Required</p>
+        <h2 data-i18n="paymentTitle">支付 99 元解鎖本次重新計算</h2>
+      </div>
+      <button id="close-payment-modal" class="icon-btn" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="modal-content">
+      <div class="payment-panel">
+        <div class="payment-code">¥99</div>
+        <div>
+          <h3 data-i18n="paymentIncludes">本次服務包含</h3>
+          <p data-i18n="paymentBody">重新計算五大港校專業匹配、更新可衝 / 穩妥 / 保底推薦、刷新學科匹配、排位建議、敏感度分析和 CSV 導出結果。</p>
+        </div>
+      </div>
+      <div class="reason-box">
+        <span data-i18n="paymentDemo">當前為 demo 支付流程，不會真實扣款。正式上線時可接入微信支付、支付寶、Stripe 或其他支付服務，並在服務端校驗訂單後再解鎖計算。</span>
+      </div>
+      <div class="form-actions payment-actions">
+        <button id="confirm-payment-btn" class="primary-btn" type="button" data-i18n="confirmPayment">模擬已支付，開始計算</button>
+        <button id="cancel-payment-btn" class="secondary-btn" type="button" data-i18n="cancel">取消</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./script.js"></script>
+</body>
+</html>

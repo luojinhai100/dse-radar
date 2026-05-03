@@ -1,0 +1,60 @@
+{
+  "id": "hku-js6951",
+  "year": 2025,
+  "university": "HKU",
+  "programmeCode": "JS6951",
+  "programmeName": "Bachelor of Engineering",
+  "programmeNameZh": "工学学士",
+  "programmeIntroZh": "用中文简介说明这个专业学什么、适合什么学生、未来可能走向哪些行业或深造方向。",
+  "faculty": "Engineering",
+  "minimumRequirements": {
+    "chinese": 3,
+    "english": 3,
+    "maths": 2,
+    "csd": "Attained",
+    "electiveMin": 3,
+    "electivesRequired": 2,
+    "specificSubjects": [
+      {
+        "subject": "Physics",
+        "min": 3,
+        "note": "Use only when the official programme requirement names this subject."
+      }
+    ]
+  },
+  "conversionTable": "standard_7_point",
+  "formula": {
+    "type": "weighted_best_subjects",
+    "options": {
+      "count": 5,
+      "subjectWeights": {
+        "English": 1,
+        "Chinese": 1,
+        "Maths": 1.5,
+        "Physics": 1.5,
+        "Chemistry": 1.2,
+        "Biology": 1.2,
+        "Economics": 1
+      }
+    },
+    "rules": []
+  },
+  "scores2025": {
+    "lowerQuartile": 32,
+    "median": 35,
+    "upperQuartile": 38
+  },
+  "introUrl": "https://www.example.edu/programme/introduction",
+  "curriculumUrl": "https://www.example.edu/programme/curriculum",
+  "source": {
+    "admissionScoresUrl": "https://www.jupas.edu.hk/",
+    "formulaUrl": "https://admissions.hku.hk/",
+    "minimumRequirementsUrl": "https://admissions.hku.hk/",
+    "introUrl": "https://www.example.edu/programme/introduction",
+    "curriculumUrl": "https://www.example.edu/programme/curriculum",
+    "lastChecked": "2026-05-03",
+    "checkedBy": "manual",
+    "status": "needs_verification"
+  },
+  "notes": "Replace placeholder links and sample values with official verified data before production use."
+}
